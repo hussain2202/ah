@@ -42,23 +42,23 @@ const SITE_CONFIG = {
       {
       topTitle: "يوم ما قولتلك بحبك ❤️",
       dateBadge: "📅 2026-05-21",
-      image: "photo1.jpg",
+      image: "photo1.jpeg",
       caption: "🤍 حضنك هو البيت اللي كنت بدور عليه طول عمري"
     },
     {
-      image: "photo2.jpg",
+      image: "photo2.jpeg",
       caption: "🌹 ورد الدنيا كلها ما يساويش ضحكتك لما تشوفيني جايلك"
     },
     {
-      image: "photo3.jpg",
+      image: "photo3.jpeg",
       caption: "❤️ وردة واحدة منك تكفيني، وكل الورد بيفكرني بيكي"
     },
     {
-      image: "photo4.jpg",
+      image: "photo4.jpeg",
       caption: "🌙 القمر نور الليل، وانتِ نور حياتي"
     },
     {
-      image: "photo5.jpg",
+      image: "photo5.jpeg",
       caption: "🌧️ ارقصي معايا والدنيا تمطر، طول ما إيدك في إيدي مش فارق معايا حاجة"
     }
     
