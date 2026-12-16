@@ -437,7 +437,18 @@ document.addEventListener("DOMContentLoaded", () => {
     progressFill.style.width = ((audioEl.currentTime / audioEl.duration) * 100) + "%";
   });
 
-  audioEl.addEventListener("ended", nextTrack);
+  audioEl.addEventListener("ended", () => {
+    // أغنية واحدة بس: نقف عند آخر الأغنية بدل ما نعيد من الأول
+    if (SITE_CONFIG.playlist.length <= 1) {
+      pauseCurrent();
+      try { audioEl.currentTime = SONG_START; } catch (e) {}
+      currentTimeEl.textContent = formatTime(SONG_START);
+      progressFill.style.width = ((SONG_START / (audioEl.duration || 1)) * 100) + "%";
+      return;
+    }
+    nextTrack();
+  });
+  audioEl.loop = false;
 
   progressWrapper.addEventListener("click", (e) => {
     const rect = progressWrapper.getBoundingClientRect();
