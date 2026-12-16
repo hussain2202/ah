@@ -82,7 +82,7 @@ const SITE_CONFIG = {
       artist: "أغنيتنا",
       src: "song1.mp3",
       cover: "photo1.jpeg",
-      fallbackDuration: 41
+      fallbackDuration: 232
     }
   ]
 };

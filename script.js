@@ -362,6 +362,9 @@ document.addEventListener("DOMContentLoaded", () => {
       try { audioEl.currentTime = SONG_START; seekedOnce = true; } catch (e) {}
     }
   }
+  audioEl.addEventListener("loadedmetadata", () => {
+    if (audioEl.duration) totalTimeEl.textContent = formatTime(audioEl.duration);
+  });
   audioEl.addEventListener("loadedmetadata", ensureSongStart);
   audioEl.addEventListener("canplay", ensureSongStart);
   audioEl.addEventListener("playing", ensureSongStart);
