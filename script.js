@@ -435,9 +435,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   audioEl.addEventListener("timeupdate", () => {
     if (useSimulatedTimer || !audioEl.duration) return;
-    currentTimeEl.textContent = formatTime(audioEl.currentTime);
+    // الشاشة تبدأ من 0:00 والمدة الكاملة 3:52، والتشغيل الحقيقي من الثانية 22
+    const pos = Math.max(0, audioEl.currentTime - SONG_START);
+    const span = Math.max(1, audioEl.duration - SONG_START);
+    currentTimeEl.textContent = formatTime(pos);
     totalTimeEl.textContent = formatTime(audioEl.duration);
-    progressFill.style.width = ((audioEl.currentTime / audioEl.duration) * 100) + "%";
+    progressFill.style.width = ((pos / span) * 100) + "%";
   });
 
   audioEl.addEventListener("ended", () => {
@@ -445,8 +448,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (SITE_CONFIG.playlist.length <= 1) {
       pauseCurrent();
       try { audioEl.currentTime = SONG_START; } catch (e) {}
-      currentTimeEl.textContent = formatTime(SONG_START);
-      progressFill.style.width = ((SONG_START / (audioEl.duration || 1)) * 100) + "%";
+      currentTimeEl.textContent = formatTime(0);
+      progressFill.style.width = "0%";
       return;
     }
     nextTrack();
