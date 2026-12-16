@@ -471,6 +471,7 @@ body {
    المرحلة 4: الصفحة الرئيسية
    ========================================================= */
 .main-container {
+  padding-bottom: 118px;
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -664,8 +665,8 @@ body {
 .memory-img-wrap img {
   width: 100%;
   height: auto;
-  max-height: 480px;
-  object-fit: cover;
+  max-height: none;
+  object-fit: contain;
   display: block;
 }
 

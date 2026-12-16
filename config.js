@@ -32,8 +32,8 @@ const SITE_CONFIG = {
   heroCoverImage: "cover.jpg", // صورة الخلفية الكبيرة في البداية
   counterSectionTitle: "بدايتنا 💞",
   // صيغة التاريخ: السنة-الشهر-اليومTالساعة:الدقيقة:الثانية
-  startDate: "2026-05-14T00:00:00",
-  startDateDisplayText: "💖 سوا من 14-05-2026 💖",
+  startDate: "2026-05-21T00:00:00",
+  startDateDisplayText: "💖 سوا من 21-05-2026 💖",
   counterFooterText: "❤️ كل ثانية بتعدي وانتِ في قلبي",
 
   // 5. قسم الذكريات والصور (تقدر تضيف أي عدد صور عاوزه هنا!)

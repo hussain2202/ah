@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // آخر رسالة: افتح الصفحة الرئيسية
     screenIntro.classList.add("hidden");
     screenMain.classList.remove("hidden");
-    quickPreviewAddBtn.style.display = "block";
+    quickPreviewAddBtn.style.display = "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
     revealVisibleCards();
   });
@@ -344,6 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     simElapsed = 0;
     useSimulatedTimer = false;
+    seekedOnce = false;
     audioEl.src = track.src;
   }
 
@@ -352,6 +353,19 @@ document.addEventListener("DOMContentLoaded", () => {
     playCurrent();
   }
 
+  // الأغنية تبدأ من الثانية 22
+  const SONG_START = 22;
+  let seekedOnce = false;
+  function ensureSongStart() {
+    if (seekedOnce) return;
+    if (audioEl.duration && audioEl.duration > SONG_START + 2) {
+      try { audioEl.currentTime = SONG_START; seekedOnce = true; } catch (e) {}
+    }
+  }
+  audioEl.addEventListener("loadedmetadata", ensureSongStart);
+  audioEl.addEventListener("canplay", ensureSongStart);
+  audioEl.addEventListener("playing", ensureSongStart);
+
   function playCurrent() {
     isPlaying = true;
     playPauseBtn.textContent = "⏸";
@@ -359,6 +373,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const playPromise = audioEl.play();
     if (playPromise !== undefined) {
+      playPromise.then(() => {
+        if (audioEl.currentTime < SONG_START - 1 && audioEl.duration > SONG_START + 2) {
+          try { audioEl.currentTime = SONG_START; seekedOnce = true; } catch (e) {}
+        }
+      }).catch(() => {});
       playPromise.catch(() => {
         // لو ملف الـ mp3 مش مضاف لسه، نشغل عداد تفاعلي بدون أخطاء
         useSimulatedTimer = true;
